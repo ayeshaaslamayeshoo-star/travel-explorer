@@ -1,39 +1,38 @@
-
 [
     {
         "name": "Hunza Valley",
         "location": "Gilgit-Baltistan",
         "description": "Beautiful mountains and peaceful valleys.",
-        "image": "./hunza.jpg",
+        "image": "./images/hunza.jpg",
         "images": [
-            "./hunza.jpg",
-            "./hunza-2.png",
-            "./hunza-3.jfif",
-            "./hunza-4.png"
+            "./images/hunza.jpg",
+            "./images/hunza-2.png",
+            "./images/hunza-3.jfif",
+            "./images/hunza-4.png"
         ]
     },
     {
         "name": "Skardu",
         "location": "Gilgit-Baltistan",
         "description": "Famous for lakes and mountain scenery.",
-        "image": "./skardu.jpg",
+        "image": "./images/skardu.jpg",
         "images": [
-            "./skardu.jpg",
-            "./skardu-2.jpg",
-            "./skardu-3.jpg",
-            "./skardu-4.jpg"
+            "./images/skardu.jpg",
+            "./images/skardu-2.jpg",
+            "./images/skardu-3.jpg",
+            "./images/skardu-4.jpg"
         ]
     },
     {
         "name": "Swat Valley",
         "location": "Khyber Pakhtunkhwa",
         "description": "Green valleys, rivers and beautiful landscapes.",
-        "image": "./swat.jpg",
+        "image": "./images/swat.jpg",
         "images": [
-            "./swat.jpg",
-            "./swat-2.png",
-            "./swat-3.png",
-            "./swat-4.png"
+            "./images/swat.jpg",
+            "./images/swat-2.png",
+            "./images/swat-3.png",
+            "./images/swat-4.png"
         ]
     },
     {
