@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Messages | Travel Explorer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .message {
+            min-width: 180px;
+        }
+
+        #status {
+            text-align: center;
+            margin: 20px;
+            color: #2563eb;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="/" class="back-button">← Back to Website</a>
+
+        <h1>Contact Messages</h1>
+
+        <p class="subtitle">
+            Travel Explorer - Submitted Contact Forms
+        </p>
+
+        <div class="card">
+
+            <p id="status">Loading messages...</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="messagesTable"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+        fetch("/api/contacts")
+            .then(response => response.json())
+            .then(messages => {
+
+                const table = document.getElementById("messagesTable");
+                const status = document.getElementById("status");
+
+                status.textContent =
+                    "Total Messages: " + messages.length;
+
+                messages.forEach(message => {
+
+                    const row = document.createElement("tr");
+
+                    const fields = [
+                        message.name,
+                        message.email,
+                        message.subject,
+                        message.message,
+                        message.date
+                    ];
+
+                    fields.forEach(value => {
+
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value || "";
+                        cell.classList.add("message");
+
+                        row.appendChild(cell);
+                    });
+
+                    table.appendChild(row);
+                });
+            })
+
+            .catch(error => {
+
+                document.getElementById("status").textContent =
+                    "Unable to load messages.";
+
+                console.log(error);
+            });
+    </script>
+
+</body>
+</html>

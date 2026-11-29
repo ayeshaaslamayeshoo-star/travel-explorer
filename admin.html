@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .card h2 {
+            color: #2563eb;
+            font-size: 38px;
+            margin-top: 15px;
+        }
+
+        .messages-section {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .messages-section h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        td {
+            color: #475569;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .messages-section {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <p>Travel Explorer | Discover Pakistan</p>
+</header>
+
+<div class="container">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Contact Messages</h3>
+            <h2 id="totalMessages">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Destinations</h3>
+            <h2 id="totalDestinations">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Dashboard Status</h3>
+            <h2 style="font-size:24px; color:green;">Active</h2>
+        </div>
+
+    </div>
+
+    <div class="messages-section">
+
+        <h2>Recent Contact Messages</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="messagesTable">
+                <tr>
+                    <td colspan="4" class="empty">Loading messages...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="/" class="back-button">← Back to Website</a>
+
+</div>
+
+<script>
+
+fetch("/api/dashboard")
+.then(response => response.json())
+.then(data => {
+
+    document.getElementById("totalMessages").textContent =
+        data.total_messages;
+
+    document.getElementById("totalDestinations").textContent =
+        data.total_destinations;
+
+    const table = document.getElementById("messagesTable");
+
+    if (data.recent_messages.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    No messages received yet.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        table.innerHTML = data.recent_messages.map(message => `
+            <tr>
+                <td>${message.name}</td>
+                <td>${message.subject}</td>
+                <td>${message.message}</td>
+                <td>${message.date}</td>
+            </tr>
+        `).join("");
+
+    }
+
+})
+.catch(error => {
+
+    document.getElementById("messagesTable").innerHTML = `
+        <tr>
+            <td colspan="4" class="empty">
+                Unable to load dashboard data.
+            </td>
+        </tr>
+    `;
+
+    console.error(error);
+
+});
+
+</script>
+
+</body>
+</html>
