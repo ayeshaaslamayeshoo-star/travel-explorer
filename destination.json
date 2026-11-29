@@ -4,47 +4,47 @@
         "name": "Hunza Valley",
         "location": "Gilgit-Baltistan",
         "description": "Beautiful mountains and peaceful valleys.",
-        "image": "images/hunza.jpg",
+        "image": "./hunza.jpg",
         "images": [
-            "images/hunza.jpg",
-            "images/hunza-2.png",
-            "images/hunza-3.jfif",
-            "images/hunza-4.png"
+            "./hunza.jpg",
+            "./hunza-2.png",
+            "./hunza-3.jfif",
+            "./hunza-4.png"
         ]
     },
     {
         "name": "Skardu",
         "location": "Gilgit-Baltistan",
         "description": "Famous for lakes and mountain scenery.",
-        "image": "images/skardu.jpg",
+        "image": "./skardu.jpg",
         "images": [
-            "images/skardu.jpg",
-            "images/skardu-2.jpg",
-             "images/skardu-3.jpg",
-            "images/skardu-4.jpg"
+            "./skardu.jpg",
+            "./skardu-2.jpg",
+             "./skardu-3.jpg",
+            "./skardu-4.jpg"
         ]
     },
     {
         "name": "Swat Valley",
         "location": "Khyber Pakhtunkhwa",
         "description": "Green valleys, rivers and beautiful landscapes.",
-        "image": "images/swat.jpg",
+        "image": "./swat.jpg",
         "images": [
-            "images/swat.jpg",
-            "images/swat-2.png",
-            "images/swat-3.png",
-            "images/swat-4.png"
+            "./swat.jpg",
+            "./swat-2.png",
+            "./swat-3.png",
+            "./swat-4.png"
         ]
     },
     {
         "name": "Murree",
         "location": "Punjab",
         "description": "A popular hill station with scenic views.",
-        "image": "images/murree.jpg",
+        "image": "./murree.jpg",
         "images": [
-            "images/murree.jpg",
-            "images/murree-2.jpg",
-            "images/murree-3.jpg"
+            "./murree.jpg",
+            "./murree-2.jpg",
+            "./murree-3.jpg"
         ]
     }
 ]
